@@ -1,4 +1,27 @@
-# 기능
+# Tripillow 기능 추가 설명
+
+### 뒤집힌 댓글 더보기
+
+<img src="https://github.com/FRONTENDSCHOOL5/final-15-Tripillow/assets/81025416/d8e25ae0-a5e7-4337-9b3f-02b99c67ffdb" width="400">
+ <br/> <br/>
+원하는 것 <br/> <br/>
+1. 최신 댓글이 아래에 오는 댓글창 <br/>
+2. 많은 댓글이 달린 게시물의 경우 최신 댓글 확인시 스크롤을 제일 아래까지 내려야 하는 수고로움을 방지하고자 함 <br/>
+<br/>
+➡️ 가장 최신 5개의 댓글만 기본으로 화면에 표시하고 오래된 댓글을 더보기로 처리 <br/> <br/>
+
+
+```javascript
+  useEffect(() => {
+    const initialStartIndex = Math.max(comments.length - 5, 0);
+    setStartIndex(initialStartIndex);
+    setVisibleComments(comments.slice(initialStartIndex));
+    if (comments.length > 5) {
+      setShowMore(true);
+    }
+  }, [comments]);
+```
+
 
 ### 카테고리 분류
 
@@ -20,14 +43,17 @@ const trimContent = (content) => {
   return content;
 }
 ```
-
+<br/>
 
 ## 개선점
 
-### 스크롤 저장 기능
+### 이전 페이지 상태값 & 스크롤 위치 유지
+게시물/상품 탐색 중 호기심이 가는 게시물을 눌러 상세 페이지를 보고 다시 뒤로가기를 했을 때 상품 목록 페이지의 스크롤 위치를 고정시켜 사용자 편의성을 높이는 기능
+
+### 
 
 
-### 카테고리 토글 저장 기능
+
 
 
 
