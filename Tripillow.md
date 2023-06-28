@@ -151,7 +151,7 @@ const ProtectedRoute = ({ children }) => {
 ```
 
 
-
+<br/>
 
 ## 💻 검색 더보기 댓글 더보기 기능 <br/>
 검색 결과가 많을 경우 더보기 기능을 추가
