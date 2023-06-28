@@ -113,8 +113,11 @@ const ProtectedRoute = ({ children }) => {
 
 <img src="https://github.com/haron-lee/LikeALion/assets/88657261/650e0c6f-2edd-4816-9227-2d4fe32dd107" width="400">
 
+ <br/>
 
 상품 페이지에서는 내 팔로잉들의 상품들을 표시하기 위해서 팔로잉 리스트API를 사용해 리스트를 받아온 후 <br/> accountname을 따로 배열에 저장 후 그 값을 활용해 상품 리스트API의 인자로 넣어서 각 팔로워들의 상품 리스트를 불러옴
+ <br/>
+
 
 ```javascript
  useEffect(() => {
