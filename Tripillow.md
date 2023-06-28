@@ -153,7 +153,7 @@ const ProtectedRoute = ({ children }) => {
 
 <br/>
 
-## 💻 검색 더보기 댓글 더보기 기능 <br/>
+## 💻 검색 더보기, 댓글 더보기 기능 <br/>
 검색 결과가 많을 경우 더보기 기능을 추가
 
 <img src="https://github.com/FRONTENDSCHOOL5/final-15-Tripillow/assets/81025416/990aec46-4a5b-4d31-b4da-4507d268eb7b" width="400">
