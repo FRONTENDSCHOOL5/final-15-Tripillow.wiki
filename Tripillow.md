@@ -2,7 +2,7 @@
 
 ## 💻 Custom Hook
 API 패치 커스텀 훅을 만들어서 코드 재사용 및 일관성을 높임 <br/>
-비동기 데이터 처리와 상태 관리를 쉽게 함 <br/>
+비동기 데이터와 상태 관리를 보다 쉽게 활용 <br/>
 
 ```javascript
 const UseFetch = ({ url, req }) => {
