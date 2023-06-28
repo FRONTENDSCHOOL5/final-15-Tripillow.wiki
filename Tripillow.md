@@ -1,5 +1,106 @@
 # Tripillow 기능 추가 설명
 
+## 💻 Custom Hook
+API 패치 커스텀 훅을 만들어서 코드 재사용 및 일관성을 높임 <br/>
+비동기 데이터 처리와 상태 관리를 쉽게 함 <br/>
+
+```javascript
+const UseFetch = ({ url, req }) => {
+  const [data, setData] = useState(null);
+  const [loading, setLoading] = useState(false);
+  const [error, setError] = useState(null);
+
+  useEffect(() => {
+    const fetchData = async () => {
+      setLoading(true);
+      try {
+        const response = await fetch(url, req);
+        const data = await response.json();
+        setData(data);
+      } catch (error) {
+        setError(error);
+      } finally {
+        setLoading(false);
+      }
+    };
+    fetchData();
+  }, [url]);
+
+  return { data, loading, error };
+};
+```
+
+<br/>
+<br/>
+사용 예시 <br/> <br/>
+
+```javascript
+const {
+    data: user,
+    loading: userLoading,
+    error: userError,
+  } = useFetch({
+    url: `${URL}/profile/${name}/following/`,
+    req: {
+      method: 'GET',
+      headers: {
+        Authorization: `Bearer ${token}`,
+        'Content-type': 'application/json',
+      },
+    },
+  });
+```
+<br/>
+
+## 💻 상품 탭 <br/>
+기존 상품 기능을 활용해 상품의 비중을 높임 <br/>
+내가 팔로잉하는 사람들의 상품들을 모아서 게시한 `/product` 페이지를 구분했으며 비중이 강해짐에 따라 하단 NavBar에 상품 탭을 추가 <br/>
+상품 클릭시 상품 상세 디테일 페이지로 이동하며 기존 상품의 판매링크란를 상세설명으로 바꾸어서 활용 <br/>
+채팅하기 버튼을 통해 판매자에게 바로 채팅을 할 수 있는 기능을 연동 <br/>
+
+<img src="https://github.com/haron-lee/LikeALion/assets/88657261/650e0c6f-2edd-4816-9227-2d4fe32dd107" width="400">
+
+
+상품 페이지에서는 내 팔로잉들의 상품들을 표시하기 위해서 팔로잉 리스트API를 사용해 리스트를 받아온 후 <br/> accountname을 따로 배열에 저장 후 그 값을 활용해 상품 리스트API의 인자로 넣어서 각 팔로워들의 상품 리스트를 불러옴
+
+```javascript
+ useEffect(() => {
+    setIsLoading(true);
+    if (user) {
+      user.map((item) => {
+        followingAccounts.push(item.accountname);
+      });
+      const fetchProducts = async () => {
+        const productsData = await Promise.all(
+          followingAccounts.map(async (followingAccount) => {
+            const response = await fetch(`${URL}/product/${followingAccount}/`, {
+              method: 'GET',
+              headers: {
+                Authorization: `Bearer ${token}`,
+                'Content-type': 'application/json',
+              },
+            });
+            const responseData = await response.json();
+
+            return responseData.product;
+          }),
+        );
+
+        const mergedProducts = productsData.flat();
+        setProducts(mergedProducts);
+        setIsLoading(false);
+      };
+
+      fetchProducts();
+    } else {
+      setProducts([]);
+    }
+  }, [user]);
+```
+
+
+
+
 ## 💻 댓글 더보기 <br/>
 
 원하는 것 <br/>
@@ -57,11 +158,11 @@ const trimContent = (content) => {
 ### 이전 페이지 상태값 & 스크롤 위치 유지
 게시물/상품 탐색 중 호기심이 가는 게시물을 눌러 상세 페이지를 보고 다시 뒤로가기를 했을 때 상품 목록 페이지의 스크롤 위치를 고정시켜 사용자 편의성을 높이는 기능
 
+### 상품 카테고리 여행용품/외화 분류 기능 추가
+
+### 커스텀 훅을 이용한 전체 API 리팩토링
+
 ### 대문자, 소문자 구분 없는 검색
-
-### SNS 로그인
-
-### 프로필 페이지 공유
 
 ### 게시글 이미지 클릭시 팝업으로 원본 이미지 띄우기
 
