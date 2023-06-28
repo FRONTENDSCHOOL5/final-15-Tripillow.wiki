@@ -51,6 +51,59 @@ const {
 비동기 데이터와 상태 관리를 보다 쉽게 활용 <br/>
 <br/>
 
+## 💻 비정상적인 접근
+미로그인시 url을 이용한 비정상적인 접근을 ProtectRoute로 리다이렉팅 될 수 있게 하였습니다.
+```javascript
+const ProtectedRoute = ({ children }) => {
+  const isUser = useRecoilValue(isLogin);
+  const navigate = useNavigate();
+  const errorMessage = '로그인을 해주세요!';
+
+  useEffect(() => {
+    if (!isUser) {
+      navigate('/', { state: errorMessage });
+    }
+  }, []);
+
+  if (!isUser) {
+    return null;
+  }
+
+  return children;
+};
+```
+```javascript
+<Route
+  element={
+    <ProtectRoute>
+      <Outlet />
+    </ProtectRoute>
+  }
+>
+  <Route path='/home' element={<Home />} />
+  <Route path='/search' element={<Search />} />
+  <Route path='/profile' element={<Profile />} />
+  <Route path='/profile/:accountname' element={<Profile />} />
+  <Route path='/profile/edit' element={<UserProfileSetting />} />
+  <Route path='/profile/followers' element={<Followers />} />
+  <Route path='/profile/:accountname/followers' element={<Followers />} />
+  <Route path='/profile/followings' element={<Followers />} />
+  <Route path='/profile/:accountname/followings' element={<Followers />} />
+  <Route path='/profile/setting' element={<Setting />} />
+  <Route path='/post' element={<Post />} />
+  <Route path='/post/:id' element={<PostDetail />} />
+  <Route path='/modifypost' element={<PostModification />} />
+  <Route path='/product' element={<Product />} />
+  <Route path='/addproduct' element={<AddProduct />} />
+  <Route path='/modifyproduct' element={<ProductModification />} />
+  <Route path='/product/detail/:id' element={<ProductDetail />} />
+  <Route path='/chat' element={<Chat />} />
+  <Route path='/chat/:username' element={<ChatDetail />} />
+</Route>
+``` 
+
+<br/>
+
 ## 💻 상품 탭 <br/>
 기존 상품 기능을 활용해 상품의 비중을 높임 <br/>
 내가 팔로잉하는 사람들의 상품들을 모아서 게시한 `/product` 페이지를 구분했으며 비중이 강해짐에 따라 하단 NavBar에 상품 탭을 추가 <br/>
@@ -156,18 +209,12 @@ const trimContent = (content) => {
 
 ## 🔍 개선점
 
-### 회원가입/프로필 이미지 등록시 등록된 이미지 삭제 버튼
-
-### 이전 페이지 상태값 & 스크롤 위치 유지
-게시물/상품 탐색 중 호기심이 가는 게시물을 눌러 상세 페이지를 보고 다시 뒤로가기를 했을 때 상품 목록 페이지의 스크롤 위치를 고정시켜 사용자 편의성을 높이는 기능
-
-### 상품 카테고리 여행용품/외화 분류 기능 추가
-
-### 커스텀 훅을 이용한 전체 API 리팩토링
-
-### 대문자, 소문자 구분 없는 검색
-
-### 게시글 이미지 클릭시 팝업으로 원본 이미지 띄우기
+- 회원가입/프로필 이미지 등록시 등록된 이미지 삭제 버튼
+- 이전 페이지 상태값 & 스크롤 위치 유지
+- 상품 카테고리 여행용품/외화 분류 기능 추가
+- 커스텀 훅을 이용한 전체 API 리팩토링
+- 대문자, 소문자 구분 없는 검색
+- 게시글 이미지 클릭시 팝업으로 원본 이미지 띄우기
 
 <br/>
 
